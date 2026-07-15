@@ -1,0 +1,10 @@
+{% extends 'layout.html' %} 
+{% block title %} Add Student {% endblock %} 
+{% block content %}
+    <h1>Add a new student</h1>
+    <form action="{% url 'students:students-add' %}" method="post">
+        {% csrf_token %}
+        {{form}}
+    <button>Add Student</button>
+    </form> 
+{% endblock %}

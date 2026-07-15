@@ -1,0 +1,17 @@
+{% extends 'layout.html' %} 
+{% block title %} Students List {% endblock %} 
+{% block content %}
+<h1>Students List</h1>
+    {% if not students %}
+        <h3> No Students listed </h3>
+    {% else  %}
+        {% for student in students %}
+            <div>
+                <h2>{{ student.name }}</h2>
+                <p>{{ student.roll_no }}</p>
+                <p>{{ student.course }}</p>
+                <p>{{ student.email }}</p>
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endblock %}
