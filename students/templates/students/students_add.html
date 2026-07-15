@@ -1,10 +1,12 @@
 {% extends 'layout.html' %} 
 {% block title %} Add Student {% endblock %} 
 {% block content %}
-    <h1>Add a new student</h1>
-    <form action="{% url 'students:students-add' %}" method="post">
-        {% csrf_token %}
-        {{form}}
-    <button>Add Student</button>
-    </form> 
+    <div class="flex-grow-1 d-flex flex-column  align-items-center pt-4">
+        <h1 class="mb-4">Add a new student</h1>
+        <form class="d-flex flex-column gap-4" action="{% url 'students:students-add' %}" method="post">
+            {% csrf_token %}
+            {{form}}
+        <button class="btn btn-success py-2">Add Student</button>
+        </form> 
+    <div>
 {% endblock %}

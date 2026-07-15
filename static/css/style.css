@@ -4,14 +4,27 @@
   box-sizing: border-box;
 }
 
+html {
+  height: 100%;
+}
+
 body {
   min-height: 100vh;
-  background-color: gray;
-  font-size: 3rem;
+  background-color: whitesmoke !important;
+}
+
+nav {
+  background-color: white !important;
+  box-shadow: 0.5px 0.5px 3px;
 }
 
 main {
   padding: 1rem;
+  flex: 1;
+  background-color: white;
+  margin: 30px;
+  border-radius: 15px;
+  box-shadow: 1px 5px 30px;
 }
 
 section {
@@ -27,4 +40,13 @@ h2 {
 
 p {
   font-size: 1rem;
+}
+
+.heading {
+  font-size: 4rem;
+  margin-bottom: 16px;
+}
+
+.sub-heading {
+  font-size: 2rem;
 }

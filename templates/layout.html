@@ -5,10 +5,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block title %} {% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/stylesheet.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   </head>
   <body>
-    <nav>
+     {% if messages  %}
+        <div class="position-fixed top-0 end-0 p-3" style="z-index: 1050;">
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div> 
+          {% endfor %}
+        </div>
+      {% endif %}
+    <div class="d-flex flex-column min-vh-100">
+      {% comment %} <nav>
       <a  href="/">
         <span aria-label="Home"> Home </span>
       </a>
@@ -18,7 +30,26 @@
       <a  href="{% url 'students:students-add' %}">
         <span aria-label="Students-add"> Add </span>
       </a>  
-    </nav>
-    {% block content %} {% endblock %}
+    </nav> {% endcomment %}
+      <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+          <a class="navbar-brand ps-5" href="#">SMS</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+            <div class="navbar-nav ms-auto px-5">
+              <a class="nav-link active" aria-current="page" href="/">Home</a>
+              <a class="nav-link" href="{% url 'students:students-list' %}">Students List</a>
+              <a class="nav-link" href="{% url 'students:students-add' %}">Add Student</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <main class="flex-grow-1 d-flex px-5 py-3">
+      {% block content %} {% endblock %}
+      </main>
+    <div>
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   </body>
 </html>

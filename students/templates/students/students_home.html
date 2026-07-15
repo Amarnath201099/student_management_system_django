@@ -1,6 +1,8 @@
 {% extends 'layout.html' %} 
 {% block title %} Home Page {% endblock %} 
 {% block content %}
-<h1>Welcome !</h1>
-<p> Total no. of students: {{ student_count}} </p>
+    <div class="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
+        <h1 class="heading">Welcome !</h1>
+        <p class="sub-heading"> Total no. of students: {{ student_count}} </p>
+    </div>
 {% endblock %}

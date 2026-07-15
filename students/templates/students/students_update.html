@@ -1,0 +1,13 @@
+{% extends 'layout.html' %} 
+{% block title %} Add Student {% endblock %} 
+{% block content %}
+    <div class="flex-grow-1 d-flex flex-column  align-items-center pt-4">
+        <h1 class="mb-4">Update Student Details</h1>
+        <form class="d-flex flex-column gap-4" action="{% url 'students:students-update' student.pk %}" method="post">
+            {% csrf_token %}
+            {{form}}
+        <button class="btn btn-info text-white py-2">Update Student</button>
+        </form> 
+    <div>
+
+{% endblock %}

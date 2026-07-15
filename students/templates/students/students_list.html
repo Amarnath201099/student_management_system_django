@@ -1,17 +1,93 @@
 {% extends 'layout.html' %} 
 {% block title %} Students List {% endblock %} 
 {% block content %}
-<h1>Students List</h1>
-    {% if not students %}
-        <h3> No Students listed </h3>
-    {% else  %}
-        {% for student in students %}
-            <div>
-                <h2>{{ student.name }}</h2>
-                <p>{{ student.roll_no }}</p>
-                <p>{{ student.course }}</p>
-                <p>{{ student.email }}</p>
+    <div class="flex-grow-1 d-flex flex-column align-items-center p-3">
+        <h1 class="mb-4">Students List</h1>
+            <form method="GET" class="row mb-3">
+                <div class="col-md-5">
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="search"
+                        placeholder="Search by student name"
+                        value= "{{ search }}"
+                        selected />
+                </div>
+                <div class="col-md-3">
+                    <select name="course" class="form-select">
+                        <option value="">All Courses</option>
+                        <option value= "Mathematics" {% if course == "Mathematics" %}selected{% endif %}>Mathematics</option>
+                        <option value= "Computer Science" {% if course == "Computer Science" %}selected{% endif %}>Computer Science</option>
+                        <option value= "Biology" {% if course == "Biology" %}selected{% endif %}>Biology</option>
+                        <option value= "Chemistry" {% if course == "Chemistry" %}selected{% endif %}>Chemistry</option>
+                        <option value= "Physics" {% if course == "Physics" %}selected{% endif %}>Physics</option>
+                        <option value= "Electronics" {% if course == "Electronics" %}selected{% endif %}>Electronics</option>
+                        <option value= "Mechanical Engineering" {% if course == "Mechanical Engineering" %}selected{% endif %}>Mechanical Engineering</option>
+                        <option value= "Data Science" {% if course == "Data Science" %}selected{% endif %}>Data Science</option>
+                        <option value= "Artificial Intelligence" {% if course == "Artificial Intelligence" %}selected{% endif %}>Artificial Intelligence</option>
+                        <option value= "Cyber Security" {% if course == "Cyber Security" %}selected{% endif %}>Cyber Security</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select name="sort_by" class="form-select">
+                        <option value="">Sort By</option>
+                        <option value="name"
+                            {% if sort_by == "name" %}selected{% endif %}>
+                            Name (A-Z)
+                        </option>
+
+                        <option value="-name"
+                            {% if sort_by == "-name" %}selected{% endif %}>
+                            Name (Z-A)
+                        </option>
+
+                        <option value="roll_no"
+                            {% if sort_by == "roll_no" %}selected{% endif %}>
+                            Roll No (Ascending)
+                        </option>
+
+                        <option value="-roll_no"
+                            {% if sort_by == "-roll_no" %}selected{% endif %}>
+                            Roll No (Descending)
+                        </option>
+
+                        <option value="-created_at"
+                            {% if sort_by == "-created_at" %}selected{% endif %}>
+                            Newest
+                        </option>
+
+                        <option value="created_at"
+                            {% if sort_by == "created_at" %}selected{% endif %}>
+                            Oldest
+                        </option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-primary w-100">
+                        Search
+                    </button>
+                </div>
+            </form>
+        {% if not students %}
+                <h3> No Students listed </h3>
+        {% else  %}
+            <div class="d-flex flex-wrap">
+                {% for student in students %}
+                    <div class="flex-grow-1 m-4 border rounded p-4">
+                        <h2 class="text-center mb-3">{{ student.name }}</h2>
+                        <p class="d-inline-block bg-info text-white m-3 mt-0 py-1 px-2 rounded">{{ student.roll_no }}</p>
+                        <p class="m-3 mt-0 ">{{ student.course }}</p>
+                        <p class="m-3 mt-0  mb-4">{{ student.email }}</p>
+                        <div class="d-flex justify-content-between mx-3">
+                            <a href="{% url 'students:students-update' student.pk %}" class="btn btn-primary py-2 px-3 text-decoration-none">Update</a>
+                            <form action="{% url 'students:students-delete' student.pk %}" method="post">
+                                {% csrf_token %}
+                                <button class="btn btn-danger py-2 px-3" type="submit">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                {% endfor %}
             </div>
-        {% endfor %}
-    {% endif %}
+        {% endif %}
+    </div>
 {% endblock %}
